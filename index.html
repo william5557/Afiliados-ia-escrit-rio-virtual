@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Afiliados IA — Escritório Virtual v23.4</title>
+<title>Afiliados IA — Escritório Virtual v23.5</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#e8e4dc;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1c1c22}
@@ -74,6 +74,9 @@ html,body{height:100%;overflow:hidden;background:#e8e4dc;font-family:system-ui,-
 #edMain{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
 #edLeft{flex:0 0 200px}
 #edCenter{flex:1;min-width:240px;text-align:center}
+#edTop{text-align:center;margin-top:8px}
+#edCanvas{image-rendering:pixelated;background:#eef2f7;border-radius:10px;max-width:100%;height:auto}
+#edTopLabel{font-size:12px;color:#6b7280;margin-top:4px}
 #edRight{flex:1;min-width:260px}
 #edGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .edItem{border:2px solid #e5e7eb;border-radius:10px;padding:8px 4px;font-size:12px;cursor:pointer;text-align:center;background:#fafafa}
@@ -163,7 +166,7 @@ html,body{height:100%;overflow:hidden;background:#e8e4dc;font-family:system-ui,-
 <body>
 <div id="topbar">
   <span class="logo">Afiliados <b>IA</b></span>
-  <span id="badgeSim">SIMULAÇÃO · dados de exemplo</span><span id="badgeV">v23.4</span>
+  <span id="badgeSim">SIMULAÇÃO · dados de exemplo</span><span id="badgeV">v23.5</span>
   <span class="chip" id="shiftChip"><span class="dot"></span><span id="shiftState">FECHADO</span><span id="simClock">Dia 1 · 08:00</span></span>
   <button id="simPause" title="Pausar/retomar o relógio simulado">⏸</button>
   <span class="chip" id="todayChip"><span class="lbl">HOJE</span><b>— · aguardando dados reais</b></span>
@@ -194,6 +197,11 @@ html,body{height:100%;overflow:hidden;background:#e8e4dc;font-family:system-ui,-
 </div></div>
 <div id="editor"><div id="edCard">
   <h2 id="edTitle">Editor de funcionário <span style="font-size:12px;color:#6b7280">· estilo Create-a-Sim · SIMULAÇÃO</span></h2>
+  <!-- v23.5: prévia ao vivo do personagem dentro do painel (no celular o painel cobre a tela e a prévia 3D fica escondida atrás) -->
+  <div id="edTop">
+    <canvas id="edCanvas" width="180" height="240"></canvas>
+    <div id="edTopLabel">Prévia ao vivo — atualiza ao trocar roupa, cabelo e pele</div>
+  </div>
   <div id="edMain">
     <div id="edLeft">
       <h3 style="font-size:13px;color:#4b5563">Corpo</h3>
@@ -209,7 +217,7 @@ html,body{height:100%;overflow:hidden;background:#e8e4dc;font-family:system-ui,-
       <p id="edPreviewName" style="font-weight:700;margin-top:4px"></p>
       <p id="edPreviewOutfit" style="font-size:12px;color:#6b7280"></p>
       <div class="row" style="justify-content:center"><button id="edRotL" class="ghost">⟲ Girar</button><button id="edRotR" class="ghost">Girar ⟳</button></div>
-      <p style="font-size:11px;color:#9ca3af;margin-top:8px">A prévia 3D gira no escritório (palco do editor).<br>Salvar aplica a aparência no escritório imediatamente.</p>
+      <p style="font-size:11px;color:#9ca3af;margin-top:8px">A prévia 2D no topo do painel mostra a roupa atual; a prévia 3D gira no escritório (palco do editor).<br>Salvar aplica a aparência no escritório imediatamente.</p>
     </div>
     <div id="edRight">
       <h3 style="font-size:13px;color:#4b5563">Catálogo</h3>
@@ -314,18 +322,18 @@ setTimeout(__v21watchdog20,20000);
 var G2ERR=null;
 try{
 var G2DEPTS=[
- {id:'ceo',n:'Diretoria e CEO',short:'Diretoria',x:0,y:0,w:10,h:8,tint:'#d8a35f',iso:'#c9b8d9',dk:[[1,1],[4,1]]},
- {id:'mkt',n:'Marketing, Instagram e Estúdio',short:'Marketing',x:0,y:8,w:10,h:8,tint:'#e2ac68',iso:'#f2c9a0',dk:[[1,1],[4,1],[7,1],[1,5]]},
- {id:'pes',n:'Pesquisa e Shopee Afiliados',short:'Pesquisa',x:0,y:16,w:10,h:7,tint:'#dfa862',iso:'#a8d0b0',dk:[[1,1],[4,1],[1,5],[4,5]]},
+ {id:'ceo',n:'Diretoria e CEO',short:'Diretoria',x:0,y:0,w:10,h:8,tint:'#d8a35f',iso:'#c9b8d9',dk:[[1.5,1],[4.5,1]]},
+ {id:'mkt',n:'Marketing, Instagram e Estúdio',short:'Marketing',x:0,y:8,w:10,h:8,tint:'#e2ac68',iso:'#f2c9a0',dk:[[1.5,1],[4.5,1],[7.5,1],[1.5,5]]},
+ {id:'pes',n:'Pesquisa e Shopee Afiliados',short:'Pesquisa',x:0,y:16,w:10,h:7,tint:'#dfa862',iso:'#a8d0b0',dk:[[1.5,1],[4.5,1],[1.5,5],[4.5,5]]},
  {id:'reu',n:'Sala de Reuniões',short:'Reuniões',x:24,y:0,w:10,h:8,tint:'#c98a4e',iso:'#c9b8a8',dk:[]},
- {id:'com',n:'Comercial e Vendas',short:'Comercial',x:24,y:8,w:10,h:8,tint:'#e2ac68',iso:'#f2d38a',dk:[[1,1],[4,1],[7,1]]},
- {id:'tec',n:'Tecnologia',short:'Tecnologia',x:24,y:16,w:10,h:7,tint:'#d9a86a',iso:'#a8c8e8',dk:[[1,1],[4,1],[1,5]]},
- {id:'fin',n:'Financeiro',short:'Financeiro',x:12,y:13,w:5,h:5,tint:'#d5a05e',iso:'#c8d8a8',dk:[[.3,1],[2.9,1]]},
+ {id:'com',n:'Comercial e Vendas',short:'Comercial',x:24,y:8,w:10,h:8,tint:'#e2ac68',iso:'#f2d38a',dk:[[1.5,1],[4.5,1],[7.5,1]]},
+ {id:'tec',n:'Tecnologia',short:'Tecnologia',x:24,y:16,w:10,h:7,tint:'#d9a86a',iso:'#a8c8e8',dk:[[1.5,1],[4.5,1],[1.5,5]]},
+ {id:'fin',n:'Financeiro',short:'Financeiro',x:12,y:13,w:5,h:5,tint:'#d5a05e',iso:'#c8d8a8',dk:[[1.5,2.5],[1.5,1.5]]},
  {id:'des',n:'Área de Descanso',short:'Descanso',x:12,y:0,w:10,h:10,tint:'#cf9450',iso:'#a8d8a8',dk:[]},
- {id:'rec',n:'Recepção e Atendimento',short:'Recepção',x:12,y:18,w:10,h:5,tint:'#dcae72',iso:'#d8b8c8',dk:[[1,2]]},
- {id:'fab',n:'Fábrica de Conteúdo',short:'Fábrica',x:0,y:28,w:11,h:7,tint:'#b98a5a',iso:'#f2a0c8',dk:[[1,2],[4,2],[7,2]]},
- {id:'ana',n:'Análise de Dados',short:'Análise',x:12,y:28,w:11,h:7,tint:'#c9a06a',iso:'#a8a8e8',dk:[[1,2],[4,2],[7,2],[1,5]]},
- {id:'aut',n:'Automações',short:'Automações',x:24,y:28,w:11,h:7,tint:'#d9a86a',iso:'#a8e0d0',dk:[[1,2],[4,2],[7,2]]}];
+ {id:'rec',n:'Recepção e Atendimento',short:'Recepção',x:12,y:18,w:10,h:5,tint:'#dcae72',iso:'#d8b8c8',dk:[[1.5,2]]},
+ {id:'fab',n:'Fábrica de Conteúdo',short:'Fábrica',x:0,y:28,w:11,h:7,tint:'#b98a5a',iso:'#f2a0c8',dk:[[1.5,2],[4.5,2],[7.5,2]]},
+ {id:'ana',n:'Análise de Dados',short:'Análise',x:12,y:28,w:11,h:7,tint:'#c9a06a',iso:'#a8a8e8',dk:[[1.5,2],[4.5,2],[7.5,2],[1.5,5]]},
+ {id:'aut',n:'Automações',short:'Automações',x:24,y:28,w:11,h:7,tint:'#d9a86a',iso:'#a8e0d0',dk:[[1.5,2],[4.5,2],[7.5,2]]}];
 /* v23.1 P5 — planta em strings (fácil de editar/salvar). groundMap: 1 letra por tile
    (C Diretoria, M Marketing, P Pesquisa, R Reuniões, O Comercial, T Tecnologia,
    F Financeiro, L Descanso, E Recepção, B Fábrica, A Análise, U Automações, . terraço/corredor). objectsMap: 1 marcador
@@ -385,8 +393,8 @@ var G2OBJECTS_MAP=[
  '...................................',
  '.................P.................',
  '.D.................................',
- '............D.D....................',
- '...................................',
+ '.............D.....................',
+ '.............D.....................',
  '...................................',
  '.D..D....................D..D.H....',
  '...................................',
@@ -427,6 +435,11 @@ function parsePlantMaps2d(){
   for(var o=0;o<G2MAP_OVERLAY.length;o++){var ov=G2MAP_OVERLAY[o];
     out.furniture.push({k:ov.k,x:ov.x,y:ov.y,spanX:1,spanY:1,noT:false,floor:false});}
   return out;}
+/* v23.5 P5 — cor do piso derivada do mapa de chão: a letra da célula diz o
+   cômodo; '.' (corredor/terraço) não tem piso de cômodo (fundo + manchas). */
+function floorColorAt2d(x,y){if(x<0||x>=35||y<0||y>=35)return null;
+  var id=G2MAP_ROOMS[G2GROUND_MAP[y].charAt(x)];if(!id)return null;
+  var r=deptById(id);return r?r.iso:null;}
 var G2EMPS=[
  {n:'Helena Duarte',role:'CEO',dept:'ceo',desk:0,agent:'ag-helena-ceo',skin:'#e0ac8a',shirt:'#ffffff',hair:'#3b2f2f',hs:'coque',hc:'#2a1b16',spec:'Coordenação e estratégia'},
  {n:'Rafael Moura',role:'CTO',dept:'ceo',desk:1,agent:'ag-rafael-cto',skin:'#d9a37a',shirt:'#7c3aed',hair:'#111111',hs:'curto',hc:'#241a12',spec:'Arquitetura e sistemas'},
@@ -534,7 +547,13 @@ var G2MISSIONS_DEF=[
  {id:'m-estrategia',icon:'🎯',title:'Planejar a estratégia',dept:'ceo',target:1,points:25,desc:'A Diretoria planeja a estratégia (simulação).'},
  {id:'m-roteiro',icon:'🎬',title:'Produzir roteiro e legenda',dept:'fab',target:2,points:30,desc:'A Fábrica de Conteúdo produz 2 roteiros com legenda (simulação).'},
  {id:'m-analise',icon:'📈',title:'Analisar achadinhos e vendas',dept:'ana',target:2,points:30,desc:'A Análise de Dados analisa 2 achadinhos e vendas (simulação).'},
- {id:'m-automacao',icon:'🤖',title:'Configurar automação de DM',dept:'aut',target:1,points:30,desc:'Automações configura 1 automação de DM e relatório automático (simulação).'}];
+ {id:'m-automacao',icon:'🤖',title:'Configurar automação de DM',dept:'aut',target:1,points:30,desc:'Automações configura 1 automação de DM e relatório automático (simulação).'},
+ {id:'m-video',icon:'🎥',title:'Gravar vídeo curto para o Instagram',dept:'fab',target:2,points:30,desc:'A Fábrica de Conteúdo grava 2 vídeos curtos (simulação).'},
+ {id:'m-capa',icon:'🖼️',title:'Criar capa e thumbnail do vídeo',dept:'fab',target:2,points:25,desc:'A Fábrica de Conteúdo cria 2 capas de vídeo (simulação).'},
+ {id:'m-relatorio',icon:'📋',title:'Montar relatório de vendas da semana',dept:'ana',target:1,points:25,desc:'A Análise de Dados monta 1 relatório de vendas (simulação).'},
+ {id:'m-precos',icon:'💲',title:'Comparar preço de achadinho',dept:'ana',target:1,points:25,desc:'A Análise de Dados compara o preço de 1 achadinho (simulação).'},
+ {id:'m-agenda',icon:'🗓️',title:'Agendar post automático da semana',dept:'aut',target:1,points:25,desc:'Automações agenda 1 post automático (simulação).'},
+ {id:'m-resposta',icon:'💬',title:'Configurar resposta automática de comentários',dept:'aut',target:1,points:25,desc:'Automações configura 1 resposta automática de comentários (simulação).'}];
 /* v23.4 — equipe temporária dos departamentos novos: quando uma missão da
    Fábrica/Análise/Automações está ativa, os funcionários mapeados trabalham
    no departamento novo (mesa própria) e voltam ao departamento de origem
@@ -574,14 +593,16 @@ function deskPos(e){var r=deptById(e.dept);var d=r.dk[e.desk]||[1,1];return {x:r
 var NAV2D={x0:0,y0:0,x1:34,y1:34}; /* v23.4: grade 35x35 com a ala sul */
 var NAV_BLOCKED={};
 function navBlockCell2d(gx,gy){if(gx>=NAV2D.x0&&gx<=NAV2D.x1&&gy>=NAV2D.y0&&gy<=NAV2D.y1)NAV_BLOCKED[gx+','+gy]=1;}
+/* v23.5 P5 — navegação derivada dos mapas de string: mesas bloqueiam a célula
+   e a vizinha (columnSpan 2); móveis bloqueiam todas as células do span
+   (sofá e balcão ocupam 2 células; plantas e prateleiras, 1). */
 function navBuild2d(){NAV_BLOCKED={};
-  var j,k,d,r;
-  for(j=0;j<G2DEPTS.length;j++){r=G2DEPTS[j];
-    for(k=0;k<r.dk.length;k++){d=r.dk[k];
-      var bx=Math.floor(r.x+d[0]),by=Math.floor(r.y+d[1]);
-      navBlockCell2d(bx,by);navBlockCell2d(bx+1,by);}}
-  var furn=[[26,3],[27,3],[14,4],[18,4],[2,2],[32,2],[2,21],[32,21],[17,12],[30,17],[4,17],[14,20],[15,20],[9,31],[21,31],[33,31],[1,32],[13,32],[25,32]];
-  for(var f=0;f<furn.length;f++)navBlockCell2d(furn[f][0],furn[f][1]);}
+  var pm=parsePlantMaps2d(),i,j,sx,sy;
+  for(i=0;i<pm.desks.length;i++){var d=pm.desks[i];
+    navBlockCell2d(d.x,d.y);navBlockCell2d(d.x+1,d.y);}
+  for(j=0;j<pm.furniture.length;j++){var f=pm.furniture[j];
+    for(sx=0;sx<f.spanX;sx++)for(sy=0;sy<f.spanY;sy++)
+      navBlockCell2d(f.x+sx,f.y+sy);}}
 navBuild2d();
 function navFree2d(gx,gy){return gx>=NAV2D.x0&&gx<=NAV2D.x1&&gy>=NAV2D.y0&&gy<=NAV2D.y1&&!NAV_BLOCKED[gx+','+gy];}
 function BinaryHeap2d(){this.a=[];}
@@ -677,7 +698,11 @@ function finishMission2d(m){m.done=true;m.progress=m.target;G2.dayMissions++;G2.
   var first=null;for(var i=0;i<G2EMPS.length;i++)if(G2EMPS[i].dept===m.dept){first=G2EMPS[i];break;}
   if(first)first.done++;
   skillGain2d(m.dept,5+Math.floor(Math.random()*21)); /* v23.1 P4: missão dá +5 a +25 XP na habilidade do departamento */
-  staffReturn2d(m.dept); /* v23.4: equipe volta ao departamento de origem */
+  /* v23.5: a equipe só volta quando não há mais missão ativa no departamento —
+     antes, a primeira missão a concluir mandava a equipe embora e a segunda
+     missão do mesmo departamento ficava sem trabalhadores para sempre. */
+  var still=false;for(var k2=0;k2<G2.missions.length;k2++){var om=G2.missions[k2];if(!om.done&&om!==m&&om.dept===m.dept){still=true;break;}}
+  if(!still)staffReturn2d(m.dept); /* v23.4: equipe volta ao departamento de origem */
   addPoints2d(m.points,'Missão: '+m.title);
   toast2d('🎉 Missão cumprida! +'+m.points+' ⭐ — '+m.title);
   saveGame2d();
@@ -1127,8 +1152,8 @@ function draw2d(){
   if(!G2.fit)fit2d();
   var r,j,k,d,i,y,ti,tj,ui,uj,e,q,it;
   g2.fillStyle='#8fa3b8';g2.fillRect(0,0,cw,ch);
-  for(j=0;j<G2DEPTS.length;j++){r=G2DEPTS[j];
-    for(i=r.x;i<r.x+r.w;i++){for(y=r.y;y<r.y+r.h;y++){losango2d(i,y,r.iso);}}}
+  /* v23.5 P5 — piso derivado do mapa de chão (letra → cor do cômodo) */
+  for(i=0;i<35;i++){for(y=0;y<35;y++){var fc2=floorColorAt2d(i,y);if(fc2)losango2d(i,y,fc2);}}
   for(ti=14;ti<18;ti++){for(tj=3;tj<7;tj++){losango2d(ti,tj,'#7fb069');}}
   for(ui=12;ui<22;ui++){for(uj=23;uj<27.5;uj++){losango2d(ui,uj,'#c9a06a');}}
   /* v23.1 P1.4 — fade de obstáculo (Traviso): os 3 tiles à frente do funcionário
@@ -1139,18 +1164,14 @@ function draw2d(){
     fadeTiles[(ex+1)+','+ey]=1;fadeTiles[ex+','+(ey+1)]=1;fadeTiles[(ex+1)+','+(ey+1)]=1;}
   /* v23.1 P2.5 — ordenação incremental: os itens fixos são ordenados 1×; só os
      funcionários (que andam) são reinseridos quando mudam de tile. */
-  if(!G2._staticItems){G2._staticItems=[];
-    for(j=0;j<G2DEPTS.length;j++){r=G2DEPTS[j];
-      for(k=0;k<r.dk.length;k++){d=r.dk[k];G2._staticItems.push({k:'desk',x:r.x+d[0],y:r.y+d[1],s:r.x+d[0]+r.y+d[1]});}}
-    G2._staticItems.push({k:'table',x:26,y:3,s:29});
-    G2._staticItems.push({k:'sofa',x:14,y:4,s:18});
-    G2._staticItems.push({k:'sofa',x:18,y:4,s:22});
-    G2._staticItems.push({k:'plant',x:2,y:2,s:4});G2._staticItems.push({k:'plant',x:32,y:2,s:34});
-    G2._staticItems.push({k:'plant',x:2,y:21,s:23});G2._staticItems.push({k:'plant',x:32,y:21,s:53});G2._staticItems.push({k:'plant',x:17,y:12,s:29});
-    G2._staticItems.push({k:'shelf',x:30,y:17,s:47});G2._staticItems.push({k:'shelf',x:4,y:17,s:21});
-    G2._staticItems.push({k:'plant',x:1,y:32,s:33});G2._staticItems.push({k:'plant',x:13,y:32,s:45});G2._staticItems.push({k:'plant',x:25,y:32,s:57});
-    G2._staticItems.push({k:'shelf',x:9,y:31,s:40});G2._staticItems.push({k:'shelf',x:21,y:31,s:52});G2._staticItems.push({k:'shelf',x:33,y:31,s:64});
-    G2._staticItems.push({k:'counter',x:14,y:20,s:34,noT:true});
+  /* v23.5 P5 — itens fixos derivados dos mapas (mesas + móveis, ordem de
+     profundidade s=x+y; mesas primeiro, depois móveis, como antes). */
+  if(!G2._staticItems){var pm2=parsePlantMaps2d();G2._staticItems=[];
+    for(var di=0;di<pm2.desks.length;di++){var dd=pm2.desks[di];
+      G2._staticItems.push({k:'desk',x:dd.x,y:dd.y,s:dd.x+dd.y});}
+    for(var fi=0;fi<pm2.furniture.length;fi++){var ff=pm2.furniture[fi];
+      var it3={k:ff.k,x:ff.x,y:ff.y,s:ff.x+ff.y};if(ff.noT)it3.noT=true;
+      G2._staticItems.push(it3);}
     G2._staticItems.sort(function(a,b){return a.s-b.s;});}
   if(G2._orderDirty||!G2._order){var ord=G2._staticItems.slice();
     for(var ei=0;ei<G2EMPS.length;ei++){var em=G2EMPS[ei];
@@ -1179,7 +1200,7 @@ function draw2d(){
   var mdone=0;for(var mi=0;mi<G2.missions.length;mi++)if(G2.missions[mi].done)mdone++;
   g2.fillStyle='rgba(17,17,24,.85)';g2.fillRect(8,ch-26,470,18);
   g2.fillStyle='#fff';g2.font='600 11px system-ui';g2.textAlign='left';
-  g2.fillText('⭐ '+G2.points+' pts · Nv '+G2.level+' · Missões '+mdone+'/'+G2.missions.length+' · v23.4 pixel-art · toque num funcionário ou cômodo',14,ch-13);
+  g2.fillText('⭐ '+G2.points+' pts · Nv '+G2.level+' · Missões '+mdone+'/'+G2.missions.length+' · v23.5 pixel-art · toque num funcionário ou cômodo',14,ch-13);
   G2.draws++;
 }
 function updateHUD(){
@@ -1434,6 +1455,9 @@ function animTick2d(){
     if(Math.abs(mdx)>0.001||Math.abs(mdy)>0.001){
       var sdx=(mdx-mdy),sdy=(mdx+mdy);
       e.dir=Math.abs(sdy)>=Math.abs(sdx)?(sdy>0?'down':'up'):(sdx>0?'right':'left');}
+    /* v23.5: sentado na mesa, virado para o monitor (norte) — a "cadeira" 2D olha para a mesa */
+    if(e.mode==='work'&&!e.path){var dp=deskPos(e);
+      if(Math.abs(e.x-dp.x)<0.6&&Math.abs(e.y-dp.y)<0.6)e.dir='up';}
     var nt=Math.floor(e.x)+','+Math.floor(e.y);
     if(e._tile!==nt){e._tile=nt;G2._orderDirty=true;}}
   if(G2.follow){for(var fi=0;fi<G2EMPS.length;fi++){var fe=G2EMPS[fi];
@@ -1451,7 +1475,7 @@ function wire2d(){
   on('fitView',function(){if(G2.active)fitView2d();});
   on('zoomIn',function(){if(G2.active)zoom2d(1.2);});
   on('zoomOut',function(){if(G2.active)zoom2d(1/1.2);});
-  on('buildBtn',function(){if(G2.active)toast2d('O modo Construir fica disponível no 3D — aqui a planta já mostra as 19 mesas.');});
+  on('buildBtn',function(){if(G2.active)toast2d('O modo Construir fica disponível no 3D — aqui a planta já mostra as 29 mesas.');});
   on('empsBtn',function(){if(G2.active)openGal2d();});
   on('missionsBtn',function(){if(G2.active)openMissions2d();});
   on('daySummaryX',function(){if(G2.active)closeDaySummary2d();});
@@ -1503,6 +1527,25 @@ wire2d();
 fit2d();draw2d();
 G2._anim=setInterval(animTick2d,200);
 G2._clock=setInterval(clockTick2d,1000);
+/* v23.5 — prévia 2D do personagem para o editor 3D (o painel cobre a tela no
+   celular): desenha o look do app (mesmo formato do editor 3D) no canvas, com
+   o mesmo estilo pixel-art da prévia do editor 2D. Altura escala o desenho;
+   porte alarga. Sempre de frente ('down') para a roupa ficar visível. */
+function drawCharPreview2d(canvas,app,dir){
+  if(!canvas||typeof canvas.getContext!=='function')return false;
+  var g=canvas.getContext('2d');if(!g)return false;
+  var look=lookFromApp2d(app);if(!look)return false;
+  var w=canvas.width||180,h=canvas.height||240;
+  g.clearRect(0,0,w,h);
+  g.fillStyle='#eef2f7';g.fillRect(0,0,w,h);
+  var u=Math.max(2,Math.min(w/34,h/52));
+  var px=w/2,py=h-8;
+  var b=app&&app.b?app.b:1,hh=app&&app.h?app.h:1;
+  g.save();g.translate(px,0);g.scale(b,1);g.translate(-px,0);
+  pessoaDraw2d(g,px,py,u*hh,look,dir||'down',null);
+  g.restore();
+  return true;}
+window.__v21drawCharPreview2d=drawCharPreview2d;
 window.__v21game2d={
   active:true,
   get hasCtx(){return G2.hasCtx;},
@@ -1533,13 +1576,14 @@ window.__v21game2d={
   get skills(){return G2SKILLS;},get diary(){return G2DIARY;},
   workHarder:workHarder2d,askPromo:askPromo2d,hourTick:hourTick2d,
   rollChoiceEvent:rollChoiceEvent2d,chooseEventOption:chooseEventOption2d,
-  openEditor:openEditor2d,closeEditor:closeEditor2d,editorSave:ed2Save,editorRandom:ed2Random,
+  openEditor:openEditor2d,closeEditor:closeEditor2d,editorSave:ed2Save,editorRandom:ed2Random,drawCharPreview:drawCharPreview2d,
   editorTemplate:ed2Template,editorRestore:ed2Restore,
   get followName(){return G2.follow;},
   get orderDirty(){return G2._orderDirty;},
   get staticItems(){return G2._staticItems;},
   get choiceEvent(){return G2._choiceEvent;},
   plantMaps:parsePlantMaps2d,
+  floorColor:floorColorAt2d,
   get groundMap(){return G2GROUND_MAP;},
   get objectsMap(){return G2OBJECTS_MAP;},
   deactivate:function(){
@@ -2658,18 +2702,18 @@ function toast(msg) { var t = $('#toast'); if (!t)
 /* ============================ Data (tudo por tabelas) ============================ */
 var RULES = { shiftStart: 8 * 60, shiftEnd: 18 * 60, simMinPerSec: 1, meetMax: 10, meetSeats: 8, fpsLow: 24 };
 var DEPTS = [
-    { id: 'ceo', n: 'Diretoria e CEO', x: 0, y: 0, w: 10, h: 8, tint: 0xd8a35f, iso: '#c9b8d9', floor: 0xcbb8d9, rug: 0xc9a06a, dr: ['e', 3], dk: [[1, 1], [4, 1]] },
-    { id: 'mkt', n: 'Marketing, Instagram e Estúdio', x: 0, y: 8, w: 10, h: 8, tint: 0xe2ac68, iso: '#f2c9a0', floor: 0xf0c8a0, rug: 0xd9b47c, dr: ['e', 3], dk: [[1, 1], [4, 1], [7, 1], [1, 5]] },
-    { id: 'pes', n: 'Pesquisa e Shopee Afiliados', x: 0, y: 16, w: 10, h: 7, tint: 0xdfa862, iso: '#a8d0b0', floor: 0xa8d0b0, rug: 0xcaa06b, dr: ['e', 3], dk: [[1, 1], [4, 1], [1, 5], [4, 5]] },
+    { id: 'ceo', n: 'Diretoria e CEO', x: 0, y: 0, w: 10, h: 8, tint: 0xd8a35f, iso: '#c9b8d9', floor: 0xcbb8d9, rug: 0xc9a06a, dr: ['e', 3], dk: [[1.5, 1], [4.5, 1]] },
+    { id: 'mkt', n: 'Marketing, Instagram e Estúdio', x: 0, y: 8, w: 10, h: 8, tint: 0xe2ac68, iso: '#f2c9a0', floor: 0xf0c8a0, rug: 0xd9b47c, dr: ['e', 3], dk: [[1.5, 1], [4.5, 1], [7.5, 1], [1.5, 5]] },
+    { id: 'pes', n: 'Pesquisa e Shopee Afiliados', x: 0, y: 16, w: 10, h: 7, tint: 0xdfa862, iso: '#a8d0b0', floor: 0xa8d0b0, rug: 0xcaa06b, dr: ['e', 3], dk: [[1.5, 1], [4.5, 1], [1.5, 5], [4.5, 5]] },
     { id: 'reu', n: 'Sala de Reuniões', x: 24, y: 0, w: 10, h: 8, tint: 0xc98a4e, iso: '#c9b8a8', floor: 0xc9b8a8, rug: 0xb98a5a, dr: ['w', 3] },
-    { id: 'com', n: 'Comercial e Vendas', x: 24, y: 8, w: 10, h: 8, tint: 0xe2ac68, iso: '#f2d38a', floor: 0xf2d38a, rug: 0xd9b47c, dr: ['w', 3], dk: [[1, 1], [4, 1], [7, 1]] },
-    { id: 'tec', n: 'Tecnologia', x: 24, y: 16, w: 10, h: 7, tint: 0xd9a86a, iso: '#a8c8e8', floor: 0xa8c8e8, rug: 0xcfa76e, dr: ['w', 3], dk: [[1, 1], [4, 1], [1, 5]] },
-    { id: 'fin', n: 'Financeiro', x: 12, y: 13, w: 5, h: 5, tint: 0xd5a05e, iso: '#c8d8a8', floor: 0xc8d8a8, rug: 0xc39a62, dr: ['n', 2], dk: [[.3, 1], [2.9, 1]] },
+    { id: 'com', n: 'Comercial e Vendas', x: 24, y: 8, w: 10, h: 8, tint: 0xe2ac68, iso: '#f2d38a', floor: 0xf2d38a, rug: 0xd9b47c, dr: ['w', 3], dk: [[1.5, 1], [4.5, 1], [7.5, 1]] },
+    { id: 'tec', n: 'Tecnologia', x: 24, y: 16, w: 10, h: 7, tint: 0xd9a86a, iso: '#a8c8e8', floor: 0xa8c8e8, rug: 0xcfa76e, dr: ['w', 3], dk: [[1.5, 1], [4.5, 1], [1.5, 5]] },
+    { id: 'fin', n: 'Financeiro', x: 12, y: 13, w: 5, h: 5, tint: 0xd5a05e, iso: '#c8d8a8', floor: 0xc8d8a8, rug: 0xc39a62, dr: ['n', 2], dk: [[1.5, 2.5], [1.5, 1.5]] },
     { id: 'des', n: 'Área de Descanso', x: 12, y: 0, w: 10, h: 10, tint: 0xcf9450, iso: '#a8d8a8', floor: 0xa8d8a8, rug: 0x8fae7a, dr: ['s', 2] },
-    { id: 'rec', n: 'Recepção e Atendimento', x: 12, y: 18, w: 10, h: 5, tint: 0xdcae72, iso: '#d8b8c8', floor: 0xd8b8c8, rug: 0xcf9f66, dr: ['n', 5], dk: [[1, 2]] },
-    { id: 'fab', n: 'Fábrica de Conteúdo', x: 0, y: 28, w: 11, h: 7, tint: 0xb98a5a, iso: '#f2a0c8', floor: 0xf2a0c8, rug: 0xc98a6a, dr: ['n', 5], dk: [[1, 2], [4, 2], [7, 2]] },
-    { id: 'ana', n: 'Análise de Dados', x: 12, y: 28, w: 11, h: 7, tint: 0xc9a06a, iso: '#a8a8e8', floor: 0xa8a8e8, rug: 0xb39a72, dr: ['n', 5], dk: [[1, 2], [4, 2], [7, 2], [1, 5]] },
-    { id: 'aut', n: 'Automações', x: 24, y: 28, w: 11, h: 7, tint: 0xd9a86a, iso: '#a8e0d0', floor: 0xa8e0d0, rug: 0xcfa76e, dr: ['n', 5], dk: [[1, 2], [4, 2], [7, 2]] }
+    { id: 'rec', n: 'Recepção e Atendimento', x: 12, y: 18, w: 10, h: 5, tint: 0xdcae72, iso: '#d8b8c8', floor: 0xd8b8c8, rug: 0xcf9f66, dr: ['n', 5], dk: [[1.5, 2]] },
+    { id: 'fab', n: 'Fábrica de Conteúdo', x: 0, y: 28, w: 11, h: 7, tint: 0xb98a5a, iso: '#f2a0c8', floor: 0xf2a0c8, rug: 0xc98a6a, dr: ['n', 5], dk: [[1.5, 2], [4.5, 2], [7.5, 2]] },
+    { id: 'ana', n: 'Análise de Dados', x: 12, y: 28, w: 11, h: 7, tint: 0xc9a06a, iso: '#a8a8e8', floor: 0xa8a8e8, rug: 0xb39a72, dr: ['n', 5], dk: [[1.5, 2], [4.5, 2], [7.5, 2], [1.5, 5]] },
+    { id: 'aut', n: 'Automações', x: 24, y: 28, w: 11, h: 7, tint: 0xd9a86a, iso: '#a8e0d0', floor: 0xa8e0d0, rug: 0xcfa76e, dr: ['n', 5], dk: [[1.5, 2], [4.5, 2], [7.5, 2]] }
 ];
 var rr = function (id) { return DEPTS.find(function (r) { return r.id === id; }); };
 DEPTS.forEach(function (r) {
@@ -2793,7 +2837,13 @@ var MISSIONS_DEF = [
     { id: 'm-estrategia', icon: '🎯', title: 'Planejar a estratégia', dept: 'ceo', target: 1, points: 25, desc: 'A Diretoria planeja a estratégia (simulação).' },
     { id: 'm-roteiro', icon: '🎬', title: 'Produzir roteiro e legenda', dept: 'fab', target: 2, points: 30, desc: 'A Fábrica de Conteúdo produz 2 roteiros com legenda (simulação).' },
     { id: 'm-analise', icon: '📈', title: 'Analisar achadinhos e vendas', dept: 'ana', target: 2, points: 30, desc: 'A Análise de Dados analisa 2 achadinhos e vendas (simulação).' },
-    { id: 'm-automacao', icon: '🤖', title: 'Configurar automação de DM', dept: 'aut', target: 1, points: 30, desc: 'Automações configura 1 automação de DM e relatório automático (simulação).' }
+    { id: 'm-automacao', icon: '🤖', title: 'Configurar automação de DM', dept: 'aut', target: 1, points: 30, desc: 'Automações configura 1 automação de DM e relatório automático (simulação).' },
+    { id: 'm-video', icon: '🎥', title: 'Gravar vídeo curto para o Instagram', dept: 'fab', target: 2, points: 30, desc: 'A Fábrica de Conteúdo grava 2 vídeos curtos (simulação).' },
+    { id: 'm-capa', icon: '🖼️', title: 'Criar capa e thumbnail do vídeo', dept: 'fab', target: 2, points: 25, desc: 'A Fábrica de Conteúdo cria 2 capas de vídeo (simulação).' },
+    { id: 'm-relatorio', icon: '📋', title: 'Montar relatório de vendas da semana', dept: 'ana', target: 1, points: 25, desc: 'A Análise de Dados monta 1 relatório de vendas (simulação).' },
+    { id: 'm-precos', icon: '💲', title: 'Comparar preço de achadinho', dept: 'ana', target: 1, points: 25, desc: 'A Análise de Dados compara o preço de 1 achadinho (simulação).' },
+    { id: 'm-agenda', icon: '🗓️', title: 'Agendar post automático da semana', dept: 'aut', target: 1, points: 25, desc: 'Automações agenda 1 post automático (simulação).' },
+    { id: 'm-resposta', icon: '💬', title: 'Configurar resposta automática de comentários', dept: 'aut', target: 1, points: 25, desc: 'Automações configura 1 resposta automática de comentários (simulação).' }
 ];
 /* v23.4 — equipe temporária dos departamentos novos (mesmo mapa do jogo 2D):
    missão ativa no departamento novo leva o funcionário para lá (mesa própria)
@@ -2872,7 +2922,12 @@ function gameCompleteMission(m) {
     if (first)
         first.done++;
     skillGain3d(m.dept, 5 + Math.floor(Math.random() * 21)); /* v23.1 P4: missão dá +5 a +25 XP na habilidade do departamento */
-    staffReturn3d(m.dept); /* v23.4: equipe volta ao departamento de origem */
+    /* v23.5: a equipe só volta quando não há mais missão ativa no departamento
+       (mesma correção do jogo 2D — a segunda missão do mesmo departamento
+       ficava sem trabalhadores para sempre). */
+    var still = GAME.missions.some(function (om) { return !om.done && om !== m && om.dept === m.dept; });
+    if (!still)
+        staffReturn3d(m.dept); /* v23.4: equipe volta ao departamento de origem */
     gameAddPoints(m.points, 'Missão: ' + m.title);
     audioBlip(880);
     toast('🎉 Missão cumprida! +' + m.points + ' ⭐ — ' + m.title);
@@ -4310,8 +4365,12 @@ function shelfAt(gx, gy, ry) {
     g.add(box(.3, .35, .2, 0x16a34a, .5, .78, .05, { cs: false }));
     clickables.push(g);
     scene.add(g);
-    if (typeof blockRect === 'function')
-        blockRect(c.x, c.z, .9, .2);
+    if (typeof blockRect === 'function') {
+        /* v23.5: o bloqueio acompanha a rotação — prateleira girada ocupa 0,4 de
+           largura e 1,8 de profundidade (antes, o nav atravessava as pontas). */
+        if (Math.abs(Math.sin(ry)) > .5) blockRect(c.x, c.z, .2, .9);
+        else blockRect(c.x, c.z, .9, .2);
+    }
     ORIG_REG.push({ kind: 'shelf', oid: 'shelf-' + gx + '-' + gy, gx: gx, gy: gy, ry: ry, grp: g, ox: gx, oy: gy });
     return g;
 }
@@ -4926,8 +4985,15 @@ function step(e, dt) {
     if (e.cel > 0)
         e.cel -= dt;
     e.mv = false;
-    if (!e.path.length)
+    if (!e.path.length) {
+        /* v23.5: sentado na mesa, virado para o monitor (norte, ry=π) */
+        if (e.mode === 'work' && e.d && e.d.seat) {
+            var sx = W(e.d.seat[0], e.d.seat[1]).x, sz = W(e.d.seat[0], e.d.seat[1]).z;
+            if (Math.hypot(e.grp.position.x - sx, e.grp.position.z - sz) <= .7)
+                e.grp.rotation.y = Math.PI;
+        }
         return;
+    }
     var gate = doorGateAhead(e);
     if (gate) {
         e.status = 'Aguardando porta';
@@ -5184,7 +5250,10 @@ function meetHistSave() {
 function startCustomMeeting() {
     if (!meetSel.size)
         return { ok: false, reason: 'selecione participantes' };
-    var parts = __spreadArray([], meetSel, true).map(function (i) { return EM[i]; }).filter(Boolean);
+    /* v23.5: __spreadArray (TS) não itera Set — converte manualmente (antes,
+       a reunião sempre falhava com 'sem participantes'). */
+    var parts = [];
+    meetSel.forEach(function (i) { if (EM[i]) parts.push(EM[i]); });
     if (!parts.length)
         return { ok: false, reason: 'sem participantes' };
     meet = true;
@@ -5195,7 +5264,9 @@ function startCustomMeeting() {
         e.status = 'Indo para reunião';
         e.cur = { text: 'Reunião: ' + (meetAgenda || 'Alinhamento'), status: 'em reunião' };
         navTo(e, s.x, s.z);
-        e.arrive = function () { e.mode = 'meeting'; e.status = 'Em reunião'; };
+        /* v23.5: ao chegar, virar para o centro da mesa de reunião */
+        e.arrive = function () { e.mode = 'meeting'; e.status = 'Em reunião';
+            e.grp.rotation.y = Math.atan2(12 - e.grp.position.x, -7.5 - e.grp.position.z); };
         refreshLabel(e);
     });
     CONVS.push({ kind: 'reunião', who: parts.map(function (p) { return p.n; }).join(', '), subj: 'Reunião: ' + (meetAgenda || 'Alinhamento'), text: meetObjective || '' });
@@ -5281,12 +5352,21 @@ function buildValid(type, gx, gy, ry, ignoreId) {
     var cat = BUILD_CATALOG.find(function (c) { return c.type === type; });
     if (cat && cat.unlock && GAME.level < cat.unlock)
         return false; /* v22: móvel bloqueado até o nível */
-    if (gx < 0 || gx >= 34 || gy < 0 || gy >= 35) /* v23.4: construção liberada também na ala sul */
-        return false;
+    /* v23.5: a pegada inteira (w×h do catálogo, trocada se girada 90°) tem que
+       caber na grade e fora de paredes/móveis — antes só a célula-âncora era
+       checada, e um móvel de 2 células podia cruzar a parede. */
+    var bw = cat ? cat.w : 1, bh = cat ? cat.h : 1;
+    if (ry && Math.abs(Math.sin(ry)) > .5) { var tmp = bw; bw = bh; bh = tmp; }
+    for (var fx = 0; fx < bw; fx++) for (var fy = 0; fy < bh; fy++) {
+        var ax = gx + fx, ay = gy + fy;
+        if (ax < 0 || ax >= 34 || ay < 0 || ay >= 35)
+            return false;
+        var cc = W(ax, ay);
+        var _a = w2g(cc.x, cc.z);
+        if (BLOCKED.has(gk(_a[0], _a[1])))
+            return false;
+    }
     var c = W(gx, gy);
-    var _a = w2g(c.x, c.z), cellX = _a[0], cellY = _a[1];
-    if (BLOCKED.has(gk(cellX, cellY)))
-        return false;
     if (EM.some(function (e) { return Math.hypot(e.grp.position.x - c.x, e.grp.position.z - c.z) < .8; }))
         return false;
     for (var _i = 0, _b = BUILD.items; _i < _b.length; _i++) {
@@ -6134,7 +6214,7 @@ function settingsCard() {
         + '<div class="row"><button class="ghost" data-a="buildexport">⬇ Exportar backup</button>'
         + '<button class="ghost" data-a="buildimport">⬆ Importar backup</button></div>'
         + '<div class="row"><button class="ghost" data-a="buildrestore">↩ Restaurar layout original</button></div>'
-        + '<p class="sim">SIMULAÇÃO · Afiliados IA v23.4 · Sprites de planta: Kenney (CC0).</p>';
+        + '<p class="sim">SIMULAÇÃO · Afiliados IA v23.5 · Sprites de planta: Kenney (CC0).</p>';
 }
 function openCardFor(selObj) {
     sel = selObj;
@@ -6428,6 +6508,20 @@ function closeGal() { var g = $('#gal'); if (g)
 /* ============================ UI: editor Create-a-Sim ============================ */
 var ED = { emp: null, draft: null, orig: null, tpl: 0, clone: null, cat: 'hair', podium: new THREE.Vector3(3.5, 0, 9) };
 var ED_EMOJI = { curto: '💇', longo: '💇‍♀️', cacheado: '🌀', coque: '🎀', preso: '🎀', ondulado: '🌊', colorido: '🌈', careca: '🧑‍🦲' };
+/* v23.5 — prévia 2D ao vivo dentro do painel do editor (o palco 3D fica atrás
+   do painel no celular): desenha o rascunho atual no #edCanvas com o mesmo
+   estilo pixel-art da prévia do editor 2D; sem canvas ou sem contexto, não
+   faz nada (nunca quebra o editor). */
+function drawEdPreview2d() {
+    var cv = $('#edCanvas');
+    if (!cv || !ED.draft)
+        return false;
+    if (window.__v21game2d && typeof window.__v21game2d.drawCharPreview === 'function')
+        return window.__v21game2d.drawCharPreview(cv, ED.draft);
+    if (typeof window.__v21drawCharPreview2d === 'function')
+        return window.__v21drawCharPreview2d(cv, ED.draft);
+    return false;
+}
 function rebuildClone() {
     if (ED.clone) {
         scene.remove(ED.clone);
@@ -6449,6 +6543,7 @@ function rebuildClone() {
     var po = $('#edPreviewOutfit');
     if (po)
         po.textContent = 'Cabelo: ' + (HAIR_STYLES.find(function (h) { return h.id === ED.draft.hair; }) || {}).n + ' · Topo: ' + ED.draft.top + ' · Calça: ' + ED.draft.bottom + ' · Sapato: ' + ED.draft.shoe;
+    drawEdPreview2d();
 }
 function renderEdCats() {
     var c = $('#edCats');
@@ -6818,6 +6913,112 @@ function appearanceLoad() {
    pixel-art isométrico é desenhado num canvas 2D (mesmos cômodos, mesas e funcionários,
    lidos das tabelas DEPTS/EM) com zoom, vista geral e clique em funcionário/cômodo.
    O relógio, o expediente e os botões continuam funcionando. */
+/* v23.5 P5 — o fallback é um bloco ES5 independente (não vê o bloco 1): os
+   mapas são duplicados aqui, com os mesmos valores validados do jogo 2D
+   (mesma convenção dos sprites Kenney duplicados PLAN_KENNEY_A/B). */
+var PLAN_GROUND_MAP = [
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'CCCCCCCCCC..LLLLLLLLLL..RRRRRRRRRR.',
+ 'MMMMMMMMMM..LLLLLLLLLL..OOOOOOOOOO.',
+ 'MMMMMMMMMM..LLLLLLLLLL..OOOOOOOOOO.',
+ 'MMMMMMMMMM..............OOOOOOOOOO.',
+ 'MMMMMMMMMM..............OOOOOOOOOO.',
+ 'MMMMMMMMMM..............OOOOOOOOOO.',
+ 'MMMMMMMMMM..FFFFF.......OOOOOOOOOO.',
+ 'MMMMMMMMMM..FFFFF.......OOOOOOOOOO.',
+ 'MMMMMMMMMM..FFFFF.......OOOOOOOOOO.',
+ 'PPPPPPPPPP..FFFFF.......TTTTTTTTTT.',
+ 'PPPPPPPPPP..FFFFF.......TTTTTTTTTT.',
+ 'PPPPPPPPPP..EEEEEEEEEE..TTTTTTTTTT.',
+ 'PPPPPPPPPP..EEEEEEEEEE..TTTTTTTTTT.',
+ 'PPPPPPPPPP..EEEEEEEEEE..TTTTTTTTTT.',
+ 'PPPPPPPPPP..EEEEEEEEEE..TTTTTTTTTT.',
+ 'PPPPPPPPPP..EEEEEEEEEE..TTTTTTTTTT.',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ 'BBBBBBBBBBB.AAAAAAAAAAA.UUUUUUUUUUU',
+ 'BBBBBBBBBBB.AAAAAAAAAAA.UUUUUUUUUUU',
+ 'BBBBBBBBBBB.AAAAAAAAAAA.UUUUUUUUUUU',
+ 'BBBBBBBBBBB.AAAAAAAAAAA.UUUUUUUUUUU',
+ 'BBBBBBBBBBB.AAAAAAAAAAA.UUUUUUUUUUU',
+ 'BBBBBBBBBBB.AAAAAAAAAAA.UUUUUUUUUUU',
+ 'BBBBBBBBBBB.AAAAAAAAAAA.UUUUUUUUUUU'];
+var PLAN_OBJECTS_MAP = [
+ '...................................',
+ '.D..D..............................',
+ '..P.............................P..',
+ '..........................T........',
+ '..............S...S................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '.D..D..D.................D..D..D...',
+ '...................................',
+ '...................................',
+ '.................P.................',
+ '.D.................................',
+ '.............D.....................',
+ '.............D.....................',
+ '...................................',
+ '.D..D....................D..D.H....',
+ '...................................',
+ '...................................',
+ '.............DC....................',
+ '.DP.D....................D......P..',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '...................................',
+ '.D..D..D.....D..D..D.....D..D..D...',
+ '.........H...........H...........H.',
+ '.P...........P...........P.........',
+ '.............D.....................',
+ '...................................'];
+var PLAN_MAP_ROOMS = {C:'ceo',M:'mkt',P:'pes',R:'reu',O:'com',T:'tec',F:'fin',L:'des',E:'rec',B:'fab',A:'ana',U:'aut'};
+var PLAN_OBJECT_DEFS = {
+ D:{k:'desk',columnSpan:2,rowSpan:1},
+ T:{k:'table',columnSpan:2,rowSpan:1},
+ S:{k:'sofa',columnSpan:2,rowSpan:1},
+ P:{k:'plant',columnSpan:1,rowSpan:1,floor:true},
+ H:{k:'shelf',columnSpan:1,rowSpan:1},
+ C:{k:'counter',columnSpan:2,rowSpan:1,noT:true}};
+var PLAN_MAP_OVERLAY = [{k:'shelf',x:4,y:17}];
+/* v23.5 P5 — espelho de parsePlantMaps2d() para o fallback. */
+function parsePlanMaps() {
+    var out = { desks: [], furniture: [], roomAt: function (x, y) { return planRoomAt(x, y); } };
+    var y, x;
+    for (y = 0; y < PLAN_OBJECTS_MAP.length; y++) {
+        var row = PLAN_OBJECTS_MAP[y];
+        for (x = 0; x < row.length; x++) {
+            var ch = row.charAt(x), def = PLAN_OBJECT_DEFS[ch];
+            if (!def) continue;
+            if (ch === 'D') { out.desks.push({ x: x, y: y, spanX: 2, spanY: 1 }); continue; }
+            out.furniture.push({ k: def.k, x: x, y: y, spanX: def.spanX || 1, spanY: def.spanY || 1, noT: !!def.noT, floor: !!def.floor });
+        }
+    }
+    for (var o = 0; o < PLAN_MAP_OVERLAY.length; o++) { var ov = PLAN_MAP_OVERLAY[o];
+        out.furniture.push({ k: ov.k, x: ov.x, y: ov.y, spanX: 1, spanY: 1, noT: false, floor: false }); }
+    return out; }
+function planRoomAt(x, y) { if (x < 0 || x >= 35 || y < 0 || y >= 35) return null;
+    var id = PLAN_MAP_ROOMS[PLAN_GROUND_MAP[y].charAt(x)]; if (!id) return null; return id; }
+/* v23.5 P5 — cor do piso derivada do mapa de chão (letra → cor do cômodo). */
+function planFloorColorAt(x, y) { var id = planRoomAt(x, y); if (!id) return null;
+    var r = DEPTS.find(function (d) { return d.id === id; }); return r ? r.iso : null; }
+
 var PLAN2D = { on: false, scale: 1, ox: 0, oy: 0, fit: null };
 var PLAN_BOUNDS = { x0: -1, y0: -1, x1: 35, y1: 35.5 }; /* grade 35x35 + terraço (v23.4: ala sul) */
 function planCtx() { var cv = $('#plan2d'); if (!cv || typeof cv.getContext !== 'function')
@@ -6953,9 +7154,16 @@ function planPerson(e) {
     g.fillStyle = e.app.hc || '#1c1814';
     g.fillRect(px - Math.round(5 * u), py - Math.round(37 * u), Math.round(10 * u), Math.round(4 * u));
     g.fillRect(px - Math.round(5 * u), py - Math.round(37 * u), Math.round(3 * u), Math.round(7 * u));
-    g.fillStyle = '#222';
-    g.fillRect(px - Math.round(3 * u), py - Math.round(32 * u), Math.max(1, Math.round(2 * u)), Math.max(1, Math.round(2 * u)));
-    g.fillRect(px + Math.round(2 * u), py - Math.round(32 * u), Math.max(1, Math.round(2 * u)), Math.max(1, Math.round(2 * u)));
+    /* v23.5: de costas (virado para o norte/monitor), desenha a nuca — sem olhos */
+    var back = Math.cos(e.grp.rotation.y || 0) < -.7;
+    if (back) {
+        g.fillStyle = e.app.hc || '#1c1814';
+        g.fillRect(px - Math.round(5 * u), py - Math.round(33 * u), Math.round(10 * u), Math.round(7 * u));
+    } else {
+        g.fillStyle = '#222';
+        g.fillRect(px - Math.round(3 * u), py - Math.round(32 * u), Math.max(1, Math.round(2 * u)), Math.max(1, Math.round(2 * u)));
+        g.fillRect(px + Math.round(2 * u), py - Math.round(32 * u), Math.max(1, Math.round(2 * u)), Math.max(1, Math.round(2 * u)));
+    }
     g.fillStyle = '#111';
     g.font = Math.max(10, Math.round(11 * u)) + 'px system-ui';
     g.textAlign = 'center';
@@ -6993,11 +7201,12 @@ function drawPlan2D() {
     var k = planScale();
     g.fillStyle = '#8fa3b8';
     g.fillRect(0, 0, cw, ch);
-    DEPTS.forEach(function (r) {
-        for (var i = r.x; i < r.x + r.w; i++)
-            for (var j = r.y; j < r.y + r.h; j++)
-                planLosango(i, j, r.iso || '#b3c2d6');
-    });
+    /* v23.5 P5 — piso derivado do mapa de chão (letra → cor do cômodo) */
+    for (var i = 0; i < 35; i++)
+        for (var j = 0; j < 35; j++) {
+            var fc = planFloorColorAt(i, j);
+            if (fc) planLosango(i, j, fc);
+        }
     for (var ti = 14; ti < 18; ti++)
         for (var tj = 3; tj < 7; tj++)
             planLosango(ti, tj, '#7fb069');
@@ -7015,26 +7224,13 @@ function drawPlan2D() {
     /* v23.1 P2.5 — ordenação incremental: itens fixos ordenados 1×; funcionários
        reinseridos só quando mudam de tile */
     var tilesKey = EM.map(function (e) { return Math.floor(e.grp.position.x + 17) + ',' + Math.floor(e.grp.position.z + 11.5); }).join(';');
+    /* v23.5 P5 — itens fixos derivados dos mapas (mesas + móveis, ordem de
+       profundidade s=x+y; mesas primeiro, depois móveis, como antes). */
     if (!PLAN2D._staticItems) {
+        var pm = parsePlanMaps();
         PLAN2D._staticItems = [];
-        DEPTS.forEach(function (r) { (r.dk || []).forEach(function (d) { PLAN2D._staticItems.push({ k: 'desk', x: d.x, y: d.y, s: d.x + d.y }); }); });
-        PLAN2D._staticItems.push({ k: 'table', x: 26, y: 3, s: 29 });
-        PLAN2D._staticItems.push({ k: 'sofa', x: 14, y: 4, s: 18 });
-        PLAN2D._staticItems.push({ k: 'sofa', x: 18, y: 4, s: 22 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 2, y: 2, s: 4 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 32, y: 2, s: 34 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 2, y: 21, s: 23 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 32, y: 21, s: 53 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 17, y: 12, s: 29 });
-        PLAN2D._staticItems.push({ k: 'shelf', x: 30, y: 17, s: 47 });
-        PLAN2D._staticItems.push({ k: 'shelf', x: 4, y: 17, s: 21 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 1, y: 32, s: 33 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 13, y: 32, s: 45 });
-        PLAN2D._staticItems.push({ k: 'plant', x: 25, y: 32, s: 57 });
-        PLAN2D._staticItems.push({ k: 'shelf', x: 9, y: 31, s: 40 });
-        PLAN2D._staticItems.push({ k: 'shelf', x: 21, y: 31, s: 52 });
-        PLAN2D._staticItems.push({ k: 'shelf', x: 33, y: 31, s: 64 });
-        PLAN2D._staticItems.push({ k: 'counter', x: 14, y: 20, s: 34, noT: true });
+        pm.desks.forEach(function (d) { PLAN2D._staticItems.push({ k: 'desk', x: d.x, y: d.y, s: d.x + d.y }); });
+        pm.furniture.forEach(function (f) { var it = { k: f.k, x: f.x, y: f.y, s: f.x + f.y }; if (f.noT) it.noT = true; PLAN2D._staticItems.push(it); });
         PLAN2D._staticItems.sort(function (a, b) { return a.s - b.s; });
     }
     if (PLAN2D._tilesKey !== tilesKey || !PLAN2D._order) {
@@ -7128,7 +7324,7 @@ function drawPlan2D() {
     g.fillStyle = '#fff';
     g.font = '600 11px system-ui';
     g.textAlign = 'left';
-    g.fillText('⭐ ' + GAME.points + ' pts · Nv ' + GAME.level + ' · Missões ' + mdone + '/' + GAME.missions.length + ' · v23.4 pixel-art · toque num funcionário ou cômodo', 14, ch - 13);
+    g.fillText('⭐ ' + GAME.points + ' pts · Nv ' + GAME.level + ' · Missões ' + mdone + '/' + GAME.missions.length + ' · v23.5 pixel-art · toque num funcionário ou cômodo', 14, ch - 13);
 }
 function planHit(cx, cy) {
     var cv = $('#plan2d');
@@ -7199,8 +7395,9 @@ function initFallback2D() {
         cv.style.display = _g2ok ? 'block' : 'none';
     planFit();
     drawPlan2D();
-    /* bloqueia as mesas no grid de navegação (o buildWorld não roda no modo 2D) */
-    DEPTS.forEach(function (r) { (r.dk || []).forEach(function (d) { var c = W(d.x + 1.2, d.y + .5); blockRect(c.x, c.z, 1.15, .45); }); });
+    /* v23.5 P5: bloqueia as mesas no grid de navegação (o buildWorld não roda
+       no modo 2D) — derivado dos mapas, como o desenho do fallback. */
+    parsePlanMaps().desks.forEach(function (d) { var c = W(d.x + 1.2, d.y + .5); blockRect(c.x, c.z, 1.15, .45); });
     var c = $('#fpsChip');
     if (c)
         c.textContent = '2D';
@@ -7228,8 +7425,12 @@ function buildWorld() {
     plantAt(2, 21);
     plantAt(32, 21);
     plantAt(17, 12);
-    shelfAt(30, 17, Math.PI / 2);
-    shelfAt(4, 17, Math.PI / 2);
+    /* v23.5: prateleiras afastadas 1 tile da parede do Descanso (antes, a
+       pegada encostava na parede z=4,5; o mapa 2D mantém (4,17)/(30,17) e o
+       teste antigo fixa o compartilhamento de célula — divergência de 1 tile
+       documentada no relatório). */
+    shelfAt(30, 18, Math.PI / 2);
+    shelfAt(4, 18, Math.PI / 2);
     /* v23.4 ala sul: plantas e estantes dos 3 departamentos novos */
     plantAt(1, 32);
     plantAt(13, 32);
@@ -7246,7 +7447,9 @@ function buildWorld() {
     [[-2.2, -1.3], [-.7, -1.3], [.7, -1.3], [2.2, -1.3], [-2.2, 1.3], [-.7, 1.3], [.7, 1.3], [2.2, 1.3]].forEach(function (_a) {
         var dx = _a[0], dz = _a[1];
         MEET_SEATS.push({ x: 12 + dx, z: -7.5 + dz });
-        chairAt(12 + dx + 17, (-7.5 + dz) + 11.5, dz > 0 ? 0 : Math.PI);
+        /* v23.5: cadeira de reunião virada para a mesa — norte (dz<0) olha para o
+           sul (ry=0: encosto ao norte), sul (dz>0) olha para o norte (ry=π). */
+        chairAt(12 + dx + 17, (-7.5 + dz) + 11.5, dz > 0 ? Math.PI : 0);
     });
     /* Descanso: TV, sofás, sinuca, ping-pong, videogame */
     tvStandAt(14, 2, 0);
@@ -7265,7 +7468,9 @@ function buildWorld() {
     var pb = sph(.07, 0xffffff, PING_C.x, .95, PING_C.z, { ws: 10, hs: 8, cs: false });
     scene.add(pb);
     PING.ball = pb;
-    var vg = box(.9, .35, .5, 0x111118, 4.5, .2, -9.5);
+    /* v23.5: videogame afastado 0,3 da parede leste do Descanso (antes, a
+       caixa cruzava a parede x=5 em 0,03). */
+    var vg = box(.9, .35, .5, 0x111118, 4.2, .2, -9.5);
     scene.add(vg);
     sofaAt(20, 4, Math.PI / 2);
     lampAt(13, 9);
@@ -7276,11 +7481,13 @@ function buildWorld() {
     blockRect(2.5, 13.8, .7, .35);
     var coals = box(1.2, .1, .5, 0xea580c, 2.5, .82, 13.8, { mat: mat(0xea580c, { e: 0xea580c, ei: 1.4 }), cs: false });
     scene.add(coals);
-    tableAt(17, 15.5);
-    sofaAt(14, 15.5, 0);
-    lampAt(13, 15);
-    lampAt(21, 15);
-    plantAt(20, 15.5);
+    /* v23.5: os itens do terraço estavam com coordenadas da grade erradas
+       (y≈15 → dentro do Financeiro e do corredor); movidos para o terraço. */
+    tableAt(15, 25.5);
+    sofaAt(12, 25.5, 0);
+    lampAt(13, 26);
+    lampAt(21, 26);
+    plantAt(22, 25.5);
     /* Recepção: balcão */
     var counter = box(3, .95, .6, 0xfdf7ec, 2, .48, 9.5);
     scene.add(counter);
@@ -7518,7 +7725,7 @@ function initPhase1() {
     meetHistLoad();
     window.__v21progress = 'pronto';
     window.__v21progressAt = Date.now();
-    log('Escritório 3D v23.4 iniciado (simulação) · layout migrado: ' + mig.items + ' itens, ' + mig.moved + ' originais · aparências: ' + appN);
+    log('Escritório 3D v23.5 iniciado (simulação) · layout migrado: ' + mig.items + ' itens, ' + mig.moved + ' originais · aparências: ' + appN);
 }
 function init() {
     window.__v21progress = 'renderer';
@@ -7577,7 +7784,7 @@ function init() {
     }
     window.__v21ready = true;
     hideLoadingNotice();
-    log('Escritório Virtual v23.4 — fase 0 (primeiro quadro) · SIMULAÇÃO');
+    log('Escritório Virtual v23.5 — fase 0 (primeiro quadro) · SIMULAÇÃO');
     window.__v21progress = 'primeiro-quadro';
     window.__v21progressAt = Date.now();
     if (rendererOK) {
